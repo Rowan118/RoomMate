@@ -1,0 +1,5 @@
+{
+    "/homepage/homepage.html": ["student", "RA"],
+    "/preferences/add_preferences.html": ["student"],
+    "/preferences/modify_preferences.html": ["student"]
+}
