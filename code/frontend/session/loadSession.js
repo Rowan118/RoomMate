@@ -16,6 +16,9 @@ async function loadUser() {
             // Only redirect if we know for sure the user is not logged in
             if (response.status === 401) {
                 window.location.href = "../login/login.html";
+            } else if (response.status === 403) {
+                window.location.href = "../session/access_denied.html";
+                return false;
             } else if (sessionMessage) {
                 const error = await response.json();
                 sessionMessage.textContent = error.message || "Could not load session.";
