@@ -159,7 +159,6 @@ public class ApiRouter implements HttpHandler {
         headers.set("Access-Control-Allow-Credentials", "true");
         headers.set("Access-Control-Allow-Methods", "GET, POST, PUT, OPTIONS");
         headers.set("Access-Control-Allow-Headers", "Content-Type");
-        headers.set("Access-Control-Expose-Headers", "X-Session-Redirect");
         headers.set("Access-Control-Max-Age", "86400");
     }
 

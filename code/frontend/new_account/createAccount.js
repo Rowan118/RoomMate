@@ -55,7 +55,7 @@ submitInput.addEventListener("click", async function () {
                 return false;
             }
         }
-        catch (err) {
+        catch (error) {
             error.innerText = "Failed to fetch RA email list from backend";
             return false;
         }
