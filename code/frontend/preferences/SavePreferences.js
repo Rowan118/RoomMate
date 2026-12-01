@@ -4,6 +4,7 @@
         ? `http://${window.location.hostname}:8080` : "";
 
     const formContainer = document.getElementById("preference-form-container");
+    const sessionMessage = document.getElementById("sessionMessage");
     const submitInput = document.getElementById("submit");
     const error = document.getElementById("error");
     
