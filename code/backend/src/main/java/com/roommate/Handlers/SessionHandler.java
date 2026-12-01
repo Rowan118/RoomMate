@@ -64,7 +64,10 @@ final class SessionHandler implements ApiEndpoint {
         JsonElement allowedTypes = pageAccess.get(pageId);
         String accountType = sessions.getAccountType(sessionId);
         if (!isAllowed(allowedTypes, accountType)) {
-            ApiRouter.sendJson(exchange, 403, ApiRouter.error("Access denied for this page"));
+            exchange.getResponseHeaders().set("X-Session-Redirect", "access_denied");
+            JsonObject response = ApiRouter.error("Access denied for this page");
+            response.addProperty("redirect", "access_denied");
+            ApiRouter.sendJson(exchange, 200, response);
             return;
         }
 

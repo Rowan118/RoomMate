@@ -3,6 +3,7 @@ package com.roommate.Handlers;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Locale;
 
 import com.google.gson.JsonArray;
@@ -28,7 +29,8 @@ final class RaEmailHandler implements ApiEndpoint {
         }
 
         String email = body.get("email").getAsString().trim().toLowerCase(Locale.ROOT);
-        Path listPath = Path.of("src", "main", "java", "com", "roommate", "emailList.json");
+        String confDir = System.getenv().getOrDefault("CONF_DIR", "configuration");
+        Path listPath = Paths.get(confDir, "emailList.json");
 
         //Read emailList.json and compare to the given email. Return true if email is in the list
         try (var reader = Files.newBufferedReader(listPath, StandardCharsets.UTF_8)) {

@@ -12,18 +12,29 @@ async function loadUser() {
             credentials: "include",
         });
 
-        if (!response.ok) {
-            // Only redirect if we know for sure the user is not logged in
-            if (response.status === 401) {
-                window.location.href = "../login/login.html";
-            } else if (sessionMessage) {
-                const error = await response.json();
-                sessionMessage.textContent = error.message || "Could not load session.";
-            }
+        if (response.headers.get("X-Session-Redirect") === "access_denied") {
+            window.location.href = "/session/access_denied.html";
+            return;
+        }
+
+        if (response.status === 401) {
+            window.location.href = "../login/login.html";
             return;
         }
 
         const data = await response.json();
+        if (data.redirect === "access_denied") {
+            window.location.href = "/session/access_denied.html";
+            return;
+        }
+
+        if (!response.ok) {
+            if (sessionMessage) {
+                sessionMessage.textContent = data.message || "Could not load session.";
+            }
+            return;
+        }
+
         if (sessionMessage) {
             sessionMessage.textContent = data.email;
         }
