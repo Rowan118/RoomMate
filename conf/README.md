@@ -60,7 +60,7 @@ Make an object field with `{}` and specify `"if": {},` and `"then": {},` and `"e
 ]
 ```
 
-## emailList.json 
+## emailList.json
 Records pre-approved e-mail addresses that belong to residential advisors.
 
 ### Example
@@ -71,3 +71,6 @@ Records pre-approved e-mail addresses that belong to residential advisors.
             "floor": "2"
         },
 ```
+
+## pageAccess.json
+Maps frontend page paths to the account types allowed to complete that page's session check. Pages without a mapping are denied.

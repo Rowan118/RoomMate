@@ -7,7 +7,8 @@ const sessionMessage = document.getElementById("sessionMessage");
 
 async function loadUser() {
     try {
-        const response = await fetch(`${API_BASE}/api/session`, {
+        const pageId = window.location.pathname;
+        const response = await fetch(`${API_BASE}/api/session?pageId=${encodeURIComponent(pageId)}`, {
             credentials: "include",
         });
 
@@ -15,11 +16,18 @@ async function loadUser() {
             // Only redirect if we know for sure the user is not logged in
             if (response.status === 401) {
                 window.location.href = "../login/login.html";
+            } else if (response.status === 403) {
+                window.location.href = "../session/access_denied.html";
+                return false;
+            } else if (sessionMessage) {
+                const error = await response.json();
+                sessionMessage.textContent = error.message || "Could not load session.";
             }
             return;
         }
 
         const data = await response.json();
+        
         if (sessionMessage) {
             sessionMessage.textContent = data.email;
         }
