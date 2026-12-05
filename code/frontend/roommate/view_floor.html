@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <!-- serves as the homepage for our site -->
+   <!-- Mostly just  the hub for completing all actions -->
+  <head>
+    <meta charset="utf-8">
+    <title>RoomMate_view_floor</title>
+  </head>
+  <body>
+    <h1>Welcome to RoomMate!</h1>
+    <p>User: <span id="sessionMessage"></span></p>
+    <script src="../session/loadSession.js"></script>
+
+    <p id="error" style="color: red;"></p>
+
+    <script src="getFloor.js" defer></script>
+
+    <p> Floor info viewed here </p>
+    <br>
+
+    <button onclick="window.location.href='/homepage/homepage.html'"> Return to homepage </button>
+    <br><br>
+
+    <button type="button" id="logout">Log out</button>
+    <p id="logoutError" style="color: red;"></p>
+    <script src="../session/logout.js" defer></script>
+
+</body>
+</html>
