@@ -2,29 +2,42 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>RoomMate_modify_preferences</title>
+    <link rel="stylesheet" href="modify_preferences.css?v=6">
+    <link rel="stylesheet" href="../site-header.css?v=2">
   </head>
   <body>
+    <header class="site-header">
+      <div class="brand-lockup">
+        <div class="brand-identity">
+          <img class="brand-logo" src="../roommate_dorm_logo.svg?v=2" alt="RoomMate, a student project">
+        </div>
+        <span class="brand-wsu">WSU</span>
+        <span class="brand-context">Residence Halls Portal</span>
+      </div>
+    </header>
+    <main class="page-shell">
+      <p>User: <span id="sessionMessage"></span></p>
+      <h1>Room/Roommate preferences</h1>
 
-    <p>User: <span id="sessionMessage"></span></p>
-    <h1>Room/Roommate preferences</h1>
-    
-    <script src="../session/loadSession.js"></script>
+      <script src="../session/loadSession.js"></script>
 
-    <button onclick="window.location.href='/homepage/homepage.html'"> Return to homepage </button>
-    <br><br>
+      <button onclick="window.location.href='/homepage/homepage.html'"> Return to homepage </button>
+      <br><br>
 
-    <!-- The JS will build the form inside this div -->
-    <div id="preference-form-container">
-        <p>Loading preferences...</p>
-    </div>
+      <!-- The JS will build the form inside this div -->
+      <div id="preference-form-container">
+          <p>Loading preferences...</p>
+      </div>
 
-    <br>
-    <button type="button" id="submit" style="display: none;">Submit</button>
-    <p id="error" style="color: red;"></p>
+      <br>
+      <button type="button" id="submit" style="display: none;">Submit</button>
+      <p id="error" style="color: red;"></p>
 
-    <script src="preferences_utils.js" defer></script>
-    <script src="fetchPreferences.js" defer></script>
+      <script src="preferences_utils.js" defer></script>
+      <script src="fetchPreferences.js" defer></script>
+    </main>
 
   </body>
 </html>

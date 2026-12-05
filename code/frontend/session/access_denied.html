@@ -4,18 +4,32 @@
    <!-- Mostly just serves as the hub for completing all actions -->
   <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>RoomMate_403_redirect</title>
+    <link rel="stylesheet" href="access_denied.css?v=6">
+    <link rel="stylesheet" href="../site-header.css?v=2">
   </head>
   <body>
-    <h1> 403 error </h1>
+    <header class="site-header">
+      <div class="brand-lockup">
+        <div class="brand-identity">
+          <img class="brand-logo" src="../roommate_dorm_logo.svg?v=2" alt="RoomMate, a student project">
+        </div>
+        <span class="brand-wsu">WSU</span>
+        <span class="brand-context">Residence Halls Portal</span>
+      </div>
+    </header>
+    <main class="page-shell">
+      <h1> 403 error </h1>
 
-    <p>User does not have the right permissions to access this page </p>
+      <p>User does not have the right permissions to access this page </p>
 
-    <button onclick="window.location.href='/homepage/homepage.html'"> Return to homepage </button>
-    <br><br>
-    
-    <button type="button" id="logout">Log out</button>
-    <script src="../session/logout.js" defer></script>
+      <button onclick="window.location.href='/homepage/homepage.html'"> Return to homepage </button>
+      <br><br>
 
-</body>
+      <button type="button" id="logout">Log out</button>
+      <script src="../session/logout.js" defer></script>
+    </main>
+
+  </body>
 </html>
