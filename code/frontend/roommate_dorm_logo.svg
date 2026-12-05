@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 110" role="img">
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+    <path d="M5 84h188M9 84V27h48v57M61 84V8h65v76M130 84V24h59v60"/>
+    <path d="M16 38h9v10h-9zM41 38h9v10h-9zM16 55h9v10h-9zM41 55h9v10h-9z"/>
+    <path d="M72 23h11v11H72zM104 23h11v11h-11zM72 42h11v11H72zM104 42h11v11h-11z"/>
+    <path d="M140 36h11v11h-11zM168 36h11v11h-11zM140 53h11v11h-11zM168 53h11v11h-11z"/>
+    <path d="M28 84V68h10v16M87 84V62h13v22M154 84V67h11v17"/>
+  </g>
+  <text x="211" y="62" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="-1.5">RoomMate</text>
+  <text x="310" y="103" fill="#fff" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="500" text-anchor="middle">A student project</text>
+</svg>

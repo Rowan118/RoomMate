@@ -3,15 +3,29 @@
   <!-- basic endpoint of project -->
   <head>
     <meta charset="utf-8">
-    <title>account_homepage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RoomMate_submission</title>
+    <link rel="stylesheet" href="submission.css?v=6">
+    <link rel="stylesheet" href="../site-header.css?v=2">
   </head>
   <body>
-    <p>Thank you! We'll assign your room and roommate soon. </p>
-    <h1>Preferences returned by the backend</h1>
-    <dl id="submittedPreferences"></dl>
-    <script src="submission.js" defer></script>
+    <header class="site-header">
+      <div class="brand-lockup">
+        <div class="brand-identity">
+          <img class="brand-logo" src="../roommate_dorm_logo.svg?v=2" alt="RoomMate, a student project">
+        </div>
+        <span class="brand-wsu">WSU</span>
+        <span class="brand-context">Residence Halls Portal</span>
+      </div>
+    </header>
+    <main class="page-shell">
+      <p>Thank you! We'll assign your room and roommate soon. </p>
+      <h1>Preferences returned by the backend</h1>
+      <dl id="submittedPreferences"></dl>
+      <script src="submission.js" defer></script>
 
-    <button onclick="window.location.href='../homepage/homepage.html'"> Return to homepage </button>
+      <button onclick="window.location.href='../homepage/homepage.html'"> Return to homepage </button>
+    </main>
 
   </body>
 </html>

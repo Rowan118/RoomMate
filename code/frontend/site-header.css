@@ -1,0 +1,93 @@
+.site-header {
+  padding: 0.65rem 1.5rem;
+  color: #fff;
+  background: #981e32;
+  border-bottom: 4px solid #5e6a71;
+}
+
+.brand-lockup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  width: min(100%, 80rem);
+  min-height: 3.75rem;
+  margin: 0 auto;
+}
+
+.brand-identity {
+  display: flex;
+  align-items: center;
+  justify-self: center;
+  min-width: 0;
+}
+
+.brand-logo {
+  display: block;
+  flex: none;
+  width: clamp(14rem, 24vw, 18rem);
+  height: auto;
+}
+
+.brand-wsu {
+  display: grid;
+  min-width: 5.5rem;
+  min-height: 3.2rem;
+  padding: 0.35rem 0.7rem;
+  place-items: center;
+  color: #fff;
+  border: 2px solid #fff;
+  border-radius: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1;
+}
+
+.brand-context {
+  justify-self: center;
+  max-width: 12rem;
+  margin: 0;
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  line-height: 1.35;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@media (max-width: 800px) {
+  .site-header {
+    padding: 0.75rem 1rem;
+  }
+
+  .brand-lockup {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    justify-items: center;
+  }
+
+  .brand-identity,
+  .brand-wsu,
+  .brand-context {
+    grid-column: 1;
+    justify-self: center;
+    text-align: center;
+  }
+
+  .brand-logo {
+    width: clamp(13rem, 56vw, 18rem);
+  }
+
+  .brand-context {
+    max-width: none;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .brand-logo {
+    width: clamp(10rem, 54vw, 13rem);
+  }
+}
