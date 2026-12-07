@@ -16,14 +16,10 @@ public class GetAccountTypeHandler implements ApiEndpoint {
 
     @Override
     public void handle(HttpExchange exchange) throws Exception {
-        String sessionId = ApiRouter.readCookie(exchange, "sessionId");
-        if (sessionId == null) return;
-
-        String email = sessions.getEmail(sessionId);
-        if (email == null) {
-            ApiRouter.sendJson(exchange, 401, ApiRouter.error("Not logged in"));
+        // Use the helper to get the email (handles 401 automatically)
+        String email = ApiRouter.getAuthenticatedEmail(exchange, sessions);
+        if (email == null)
             return;
-        }
 
         String accountType = users.getAccountTypeByEmail(email);
         if (accountType == null) {
@@ -45,5 +41,4 @@ public class GetAccountTypeHandler implements ApiEndpoint {
     public String getPath() {
         return "/api/getAccountType";
     }
-    
 }

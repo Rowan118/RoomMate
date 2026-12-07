@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Admin Dashboard</title>
+  </head>
+  <body>
+    <h1>Admin Dashboard</h1>
+    <button id="runMatchBtn">Run Matching Algorithm</button>
+    <p id="matchResult"></p>
+
+    <script>
+      const isLocal = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+      const API_BASE = isLocal && window.location.port !== "8080"
+          ? `http://${window.location.hostname}:8080` : "";
+
+      document.getElementById("runMatchBtn").addEventListener("click", async () => {
+          document.getElementById("matchResult").innerText = "Running algorithm...";
+          
+          try {
+              const res = await fetch(`${API_BASE}/api/runMatching`, {
+                  method: "POST",
+                  credentials: "include"
+              });
+              const data = await res.json();
+              
+              if (!res.ok) {
+                  document.getElementById("matchResult").innerText = data.message || "Error running matching.";
+                  return;
+              }
+              
+              document.getElementById("matchResult").innerText = data.message;
+          } catch (err) {
+              document.getElementById("matchResult").innerText = "Could not connect to server.";
+          }
+      });
+    </script>
+  </body>
+</html>

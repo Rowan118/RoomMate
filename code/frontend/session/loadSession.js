@@ -31,6 +31,15 @@ async function loadUser() {
         if (sessionMessage) {
             sessionMessage.textContent = data.email;
         }
+
+        const typeRes = await fetch(`${API_BASE}/api/getAccountType`, { credentials: "include" });
+        const typeData = await typeRes.json();
+        const accountType = typeData.account_type;
+
+        if (accountType === "student") {
+            document.querySelector("button[onclick*='view_floor.html']").style.display = "none";
+            document.querySelector("button[onclick*='view_info']").style.display = "none";
+        }
     } catch (err) {
         // Ignore AbortError (happens when you click a link before the fetch finishes)
         if (err.name === 'AbortError') {
