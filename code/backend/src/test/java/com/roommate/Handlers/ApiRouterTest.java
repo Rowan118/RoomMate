@@ -22,7 +22,7 @@ class ApiRouterTest extends AuthenticatedTestBase {
 
     @BeforeEach
     void setUp() {
-        router = new ApiRouter(users, sessions, preferences);
+        router = new ApiRouter(users, sessions, preferences, matching);
     }
 
     private static String validRegisterBody() {

@@ -5,6 +5,7 @@ import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.BeforeEach;
 
+import com.roommate.Services.MatchingService;
 import com.roommate.Services.SessionStore;
 import com.roommate.Services.UserDao;
 import com.roommate.Services.PreferencesService;
@@ -19,6 +20,7 @@ abstract class AuthenticatedTestBase {
     static final String EMAIL = "student@wsu.edu";
     static final long USER_ID = 7L;
 
+    MatchingService matching;
     UserDao users;
     SessionStore sessions;
     PreferencesService preferences;
@@ -27,6 +29,7 @@ abstract class AuthenticatedTestBase {
     @BeforeEach
     void setUpAuthentication() throws Exception {
         users = mock(UserDao.class);
+        matching = mock(MatchingService.class);
         preferences = mock(PreferencesService.class);
         sessions = new SessionStore();
         when(users.findUserIdByEmail(EMAIL)).thenReturn(USER_ID);

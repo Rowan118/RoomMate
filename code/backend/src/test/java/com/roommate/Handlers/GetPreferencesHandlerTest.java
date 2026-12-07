@@ -4,6 +4,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.anyString;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -28,7 +30,7 @@ class GetPreferencesHandlerTest extends AuthenticatedTestBase {
     void returnsTheSavedPreferences() throws Exception {
         JsonObject saved = JsonParser.parseString(
             "{\"firstName\":\"Jacob\",\"dorm\":\"Orton\"}").getAsJsonObject();
-        when(preferences.getPreferences(USER_ID)).thenReturn(saved);
+        when(preferences.getPreferences(USER_ID, EMAIL)).thenReturn(null);
         TestExchange ex = loggedIn(get());
 
         handler.handle(ex);
@@ -41,7 +43,7 @@ class GetPreferencesHandlerTest extends AuthenticatedTestBase {
 
     @Test
     void returns404WhenNothingIsSavedYet() throws Exception {
-        when(preferences.getPreferences(USER_ID)).thenReturn(null);
+        when(preferences.getPreferences(anyLong(), anyString())).thenReturn(null);
         TestExchange ex = loggedIn(get());
 
         handler.handle(ex);
