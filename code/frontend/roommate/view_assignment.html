@@ -20,15 +20,17 @@
       </div>
     </header>
     <main class="page-shell">
-      <h1>Welcome to RoomMate!</h1>
+      <h1>Your Room Assignment</h1>
       <p>User: <span id="sessionMessage"></span></p>
       <script src="../session/loadSession.js"></script>
 
       <p id="error" style="color: red;"></p>
 
-      <script src="getAssignment.js" defer></script>
-
-      <p> Room assignment: Viewed here </p>
+      <!-- This div will hold the result of the match! -->
+      <div id="result-container">
+        <p>Loading assignment...</p>
+      </div>
+      
       <br>
 
       <button onclick="window.location.href='/homepage/homepage.html'"> Return to homepage </button>
@@ -39,5 +41,6 @@
       <script src="../session/logout.js" defer></script>
     </main>
 
+    <script src="getAssignment.js" defer></script>
   </body>
 </html>
