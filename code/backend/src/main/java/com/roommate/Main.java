@@ -84,8 +84,5 @@ public class Main {
         System.out.println("RoomMate backend listening on http://localhost:" + port);
         System.out.println("Login SQLite file: " + loginDbPath);
         System.out.println("Preferences SQLite file: " + preferenceDbPath);
-
-        System.out.println("Testing matching...");
-        // MatchingTest.main(configurationPath);
     }
 }
