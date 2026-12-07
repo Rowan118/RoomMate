@@ -1,6 +1,9 @@
 package com.roommate.Handlers;
 
+import java.util.Map;
+
 import com.google.gson.JsonObject;
+import com.roommate.Models.Student;
 import com.roommate.Services.PreferencesService;
 import com.roommate.Services.SessionStore;
 import com.roommate.Services.UserDao;
@@ -21,18 +24,27 @@ public class GetPreferencesHandler implements ApiEndpoint {
     public void handle(HttpExchange exchange) throws Exception {
         // Authenticate the user
         Long userId = ApiRouter.getAuthenticatedUserId(exchange, sessions, users);
-        if (userId == null) return; // The helper automatically sends the 401 error
+        if (userId == null)
+            return; // The helper automatically sends the 401 error
 
-        JsonObject preferencesData = preferencesService.getPreferences(userId);
+        String sessionId = ApiRouter.readCookie(exchange, "sessionId");
+        String email = sessions.getEmail(sessionId);
+
+        Student student = preferencesService.getPreferences(userId, email);
 
         // In case they didn't submit their preferences yet...
-        if (preferencesData == null) {
+        if (student == null) {
             ApiRouter.sendJson(exchange, 404, ApiRouter.error("No preferences found for this user"));
             return;
         }
 
+        JsonObject preferencesJson = new JsonObject();
+        for (Map.Entry<String, String> entry : student.getPreferences().entrySet()) {
+            preferencesJson.addProperty(entry.getKey(), entry.getValue());
+        }
+
         JsonObject response = ApiRouter.success("Preferences retrieved");
-        response.add("preferences", preferencesData);
+        response.add("preferences", preferencesJson);
         ApiRouter.sendJson(exchange, 200, response);
     }
 
