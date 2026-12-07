@@ -56,6 +56,7 @@ public class ApiRouter implements HttpHandler {
                 new ConfigHandler("dorms.json", "/api/dorms"),
                 new ConfigHandler("rules.json", "/api/rules"),
                 new GetAccountTypeHandler(users, sessions),
+                new GetMatchHandler(users, sessions),
                 new AdminRunMatchingHandler(users, sessions, preferencesService, matchingService));
 
         for (ApiEndpoint handler : handlerList) {

@@ -4,10 +4,12 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
 import com.roommate.Databases.Database;
+import com.roommate.Models.Match;
 import com.roommate.Models.Student;
 
 /**
@@ -160,5 +162,61 @@ public class UserDao {
             }
         }
         return students;
+    }
+
+    /**
+     * Clears previous matches (useful if an admin runs the algorithm again).
+     */
+    public void clearMatches() throws SQLException {
+        String sql = "DELETE FROM matches";
+        try (Connection conn = db.connect(); Statement st = conn.createStatement()) {
+            st.execute(sql);
+        }
+    }
+
+    /**
+     * Saves a list of calculated matches to the database.
+     */
+    public void saveMatches(List<Match> matches) throws SQLException {
+        String sql = "INSERT INTO matches (student_id, roommate_id, roommate_email, score, status) VALUES (?, ?, ?, ?, ?)";
+        try (Connection conn = db.connect()) {
+            conn.setAutoCommit(false);
+            try (PreparedStatement ps = conn.prepareStatement(sql)) {
+                for (Match m : matches) {
+                    ps.setLong(1, m.getStudentId());
+                    ps.setLong(2, m.getRoommateId());
+                    ps.setString(3, m.getRoommateEmail());
+                    ps.setInt(4, m.getScore());
+                    ps.setString(5, m.getStatus());
+                    ps.addBatch();
+                }
+                ps.executeBatch();
+                conn.commit();
+            } catch (SQLException e) {
+                conn.rollback();
+                throw e;
+            }
+        }
+    }
+
+    /**
+     * Fetches the match result for a specific student.
+     */
+    public Match getMatchByStudentId(long studentId) throws SQLException {
+        String sql = "SELECT * FROM matches WHERE student_id = ?";
+        try (Connection conn = db.connect(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setLong(1, studentId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new Match(
+                            rs.getLong("student_id"),
+                            rs.getLong("roommate_id"),
+                            rs.getString("roommate_email"),
+                            rs.getInt("score"),
+                            rs.getString("status"));
+                }
+            }
+        }
+        return null;
     }
 }

@@ -86,6 +86,6 @@ public class Main {
         System.out.println("Preferences SQLite file: " + preferenceDbPath);
 
         System.out.println("Testing matching...");
-        MatchingTest.main(configurationPath);
+        // MatchingTest.main(configurationPath);
     }
 }

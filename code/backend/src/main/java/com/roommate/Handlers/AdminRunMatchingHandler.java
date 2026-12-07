@@ -2,8 +2,8 @@ package com.roommate.Handlers;
 
 import java.util.List;
 
-import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.roommate.Models.Match;
 import com.roommate.Models.Student;
 import com.roommate.Services.MatchingService;
 import com.roommate.Services.PreferencesService;
@@ -27,33 +27,27 @@ public class AdminRunMatchingHandler implements ApiEndpoint {
 
     @Override
     public void handle(HttpExchange exchange) throws Exception {
-        // 1. Securely verify the user is an Admin or RA
         String adminEmail = ApiRouter.getAuthenticatedAdmin(exchange, sessions, users);
         if (adminEmail == null)
-            return; // Error (401/403) already sent
+            return;
 
-        // 2. Fetch all students
         List<Student> allStudents = users.getAllStudents();
-
-        // 3. Load their preferences
         for (Student s : allStudents) {
             Student fullStudent = preferencesService.getPreferences(s.getId(), s.getEmail());
-            if (fullStudent != null) {
+            if (fullStudent != null)
                 s.setPreferences(fullStudent.getPreferences());
-            }
         }
 
-        // 4. Run the matching algorithm
-        List<String> results = matchingService.matchStudents(allStudents);
+        // 1. Run the algorithm
+        List<Match> results = matchingService.matchStudents(allStudents);
 
-        // 5. Format the response
-        JsonArray resultsArray = new JsonArray();
-        for (String result : results) {
-            resultsArray.add(result);
-        }
+        // 2. Save to database
+        users.clearMatches(); // Clear old results if re-running
+        users.saveMatches(results);
 
-        JsonObject response = ApiRouter.success("Matching complete. Run by: " + adminEmail);
-        response.add("matches", resultsArray);
+        // 3. Return a summary
+        JsonObject response = ApiRouter.success("Matching complete and saved to database. Run by: " + adminEmail);
+        response.addProperty("total_matches_processed", results.size());
         ApiRouter.sendJson(exchange, 200, response);
     }
 

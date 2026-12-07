@@ -7,6 +7,7 @@ import java.util.Set;
 
 import com.google.gson.JsonObject;
 import com.roommate.Databases.PreferencesDatabase;
+import com.roommate.Models.Match;
 import com.roommate.Models.Student;
 
 public class MatchingService {
@@ -23,25 +24,24 @@ public class MatchingService {
      * @param students All students who have submitted preferences.
      * @return A list of matched pairs. (You can create a MatchResult class later).
      */
-    public List<String> matchStudents(List<Student> students) {
+    public List<Match> matchStudents(List<Student> students) {
         JsonObject schema = preferencesDb.getSchema();
         List<MatchPair> allPairs = new ArrayList<>();
         Set<Long> matchedStudentIds = new HashSet<>();
-        List<String> finalMatches = new ArrayList<>();
+        List<Match> finalMatches = new ArrayList<>();
 
         // 1. PRE-PROCESSING: Handle Single Rooms immediately
         List<Student> studentsLookingForRoommates = new ArrayList<>();
         for (Student s : students) {
             if ("Single".equals(s.getPreference("room_type"))) {
                 matchedStudentIds.add(s.getId());
-                finalMatches.add(s.getEmail() + " <--> [SINGLE ROOM ASSIGNED]");
+                finalMatches.add(new Match(s.getId(), -1, null, 0, "SINGLE"));
             } else {
                 studentsLookingForRoommates.add(s);
             }
         }
 
-        // 2. Calculate scores for every possible pair (using
-        // studentsLookingForRoommates)
+        // 2. Calculate scores
         for (int i = 0; i < studentsLookingForRoommates.size(); i++) {
             for (int j = i + 1; j < studentsLookingForRoommates.size(); j++) {
                 Student a = studentsLookingForRoommates.get(i);
@@ -62,14 +62,16 @@ public class MatchingService {
             if (!matchedStudentIds.contains(pair.a.getId()) && !matchedStudentIds.contains(pair.b.getId())) {
                 matchedStudentIds.add(pair.a.getId());
                 matchedStudentIds.add(pair.b.getId());
-                finalMatches.add(pair.a.getEmail() + " <--> " + pair.b.getEmail() + " (Score: " + pair.score + ")");
+                // Add a match for both A and B
+                finalMatches.add(new Match(pair.a.getId(), pair.b.getId(), pair.b.getEmail(), pair.score, "MATCHED"));
+                finalMatches.add(new Match(pair.b.getId(), pair.a.getId(), pair.a.getEmail(), pair.score, "MATCHED"));
             }
         }
 
         // 4. Handle leftover students
         for (Student s : students) {
             if (!matchedStudentIds.contains(s.getId())) {
-                finalMatches.add(s.getEmail() + " <--> [WAITLIST]");
+                finalMatches.add(new Match(s.getId(), -1, null, 0, "WAITLIST"));
             }
         }
 

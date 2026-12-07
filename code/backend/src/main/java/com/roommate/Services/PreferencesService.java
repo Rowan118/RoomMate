@@ -135,7 +135,8 @@ public class PreferencesService {
                             // Convert SQLite 1/0 back to JSON true/false
                             prefs.put(key, rs.getInt(key) == 1 ? "true" : "false");
                         } else {
-                            prefs.put(key, rs.getString(key));
+                            String value = rs.getString(key);
+                            prefs.put(key, value == null ? "" : rs.getString(key));
                         }
                     }
                     student.setPreferences(prefs);

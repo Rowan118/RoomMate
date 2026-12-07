@@ -20,7 +20,9 @@ public class Student extends User {
     }
 
     public String getPreference(String key) {
-        return this.preferences.getOrDefault(key, "");
+        String value = this.preferences.get(key);
+        // If the value is null (or missing), return an empty string
+        return value == null ? "" : value;
     }
-    
+
 }
