@@ -1,5 +1,7 @@
 {
     "/homepage/homepage.html": ["student", "RA"],
     "/preferences/add_preferences.html": ["student"],
-    "/preferences/modify_preferences.html": ["student"]
+    "/preferences/modify_preferences.html": ["student"],
+    "/roommate/view_assignment.html": ["student"],
+    "/roommate/view_floor.html": ["RA"]
 }

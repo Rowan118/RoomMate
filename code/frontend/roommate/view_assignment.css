@@ -1,0 +1,110 @@
+:root {
+  color-scheme: light;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #292929;
+  background: #e9ecef;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background-color: #e9ecef;
+  background-image: url("../dormitory-pattern.svg?v=6");
+  background-repeat: repeat;
+  background-size: 840px 700px;
+}
+
+.page-shell {
+  width: min(100% - 2rem, 48rem);
+  margin: clamp(2rem, 7vh, 4.5rem) auto;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  background: #fff;
+  border: 1px solid #e0e3e5;
+  border-radius: 0;
+  box-shadow: 0 1rem 2.5rem rgba(35, 38, 40, 0.08);
+}
+
+.page-shell h1 {
+  margin: 0 0 1.25rem;
+  color: #292929;
+  font-size: clamp(1.65rem, 4vw, 2.2rem);
+  line-height: 1.2;
+}
+
+.page-shell h1::after {
+  display: block;
+  width: 3.25rem;
+  height: 0.25rem;
+  margin-top: 0.8rem;
+  background: #981e32;
+  border-radius: 0;
+  content: "";
+}
+
+.page-shell p {
+  line-height: 1.6;
+}
+
+#sessionMessage {
+  color: #5e6a71;
+  font-weight: 650;
+}
+
+#error {
+  min-height: 1.25rem;
+}
+
+.page-shell > br {
+  display: none;
+}
+
+.page-shell > button {
+  min-height: 2.85rem;
+  margin: 0.6rem 0;
+  padding: 0.75rem 1rem;
+  color: #fff;
+  background: #981e32;
+  border: 1px solid #82182a;
+  border-radius: 0;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.page-shell > button:hover {
+  background: #7f192b;
+}
+
+.page-shell > button:focus-visible {
+  outline: 3px solid #d6a64f;
+  outline-offset: 3px;
+}
+
+#logout {
+  margin-left: 0.6rem;
+  color: #41494e;
+  background: #fff;
+  border-color: #9aa2a7;
+}
+
+#logout:hover {
+  background: #f1f3f4;
+}
+
+#logoutError {
+  margin-top: 0.25rem;
+}
+
+@media (max-width: 480px) {
+  .page-shell {
+    margin-block: 1.25rem;
+    padding: 1.4rem;
+  }
+}
