@@ -18,7 +18,3 @@ To execute the backend, run
 
 # Caveats
 If you're using Windows and your Git repo is cloned inside of a directory synced by Onedrive, you may get permissions errors when `mvn clean` is ran. It's recommended to instead clone this repository in a directory not synced with Onedrive.
-
-# How to run tests
-Make sure directory is 'backend'
-Then run mvn test.
