@@ -3,39 +3,53 @@
   <!-- account creation for RoomMate -->
   <head>
     <meta charset="utf-8">
-    <title>new_account_creation</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RoomMate_new_account_creation</title>
+    <link rel="stylesheet" href="new_account_creation.css?v=6">
+    <link rel="stylesheet" href="../site-header.css?v=2">
   </head>
   <body>
-    <h1>Account creation</h1>
+    <header class="site-header">
+      <div class="brand-lockup">
+        <div class="brand-identity">
+          <img class="brand-logo" src="../roommate_dorm_logo.svg?v=2" alt="RoomMate, a student project">
+        </div>
+        <span class="brand-wsu">WSU</span>
+        <span class="brand-context">Residence Halls Portal</span>
+      </div>
+    </header>
+    <main class="page-shell">
+      <h1>Account creation</h1>
 
-    <p id="error" style="color: red;"></p>
+      <p id="error" style="color: red;"></p>
 
-    <label for="accountType">Are you a student or RA?</label><br>
+      <label for="accountType">Are you a student or RA?</label><br>
       <select name="accountType" id="accountType" required>
-        <option value="none"></option> 
-        <option value="student">Student</option> 
+        <option value="none"></option>
+        <option value="student">Student</option>
         <option value="RA">RA</option>
       </select>
       <br><br>
 
 
-    <p>Enter your current WSU email and a secure password to create an account</p>
-    
-    <div id="loginForm">
-        <label for="email">Email:</label><br>
-        <input type="email" id="email" placeholder="example.email@wsu.edu"><br><br>
-        <label for="password">Password:</label><br>
-        <input type="password" id="password" placeholder="Securepassword3"><br><br>
-        <button type="button" id="submit">Create Account</button>
-    </div>
+      <p>Enter your current WSU email and a secure password to create an account</p>
 
-    <script src="createAccount.js"></script>
+      <div id="loginForm">
+          <label for="email">Email:</label><br>
+          <input type="email" id="email" placeholder="example.email@wsu.edu"><br><br>
+          <label for="password">Password:</label><br>
+          <input type="password" id="password" placeholder="Securepassword3"><br><br>
+          <button type="button" id="submit">Create Account</button>
+      </div>
 
-    <p>Already have an account? Click 
-      <a href="../login/login.html">
-        here!
-      </a>
-    </p>
+      <script src="createAccount.js"></script>
+
+      <p>Already have an account? Click
+        <a href="../login/login.html">
+          here!
+        </a>
+      </p>
+    </main>
 
   </body>
 </html>

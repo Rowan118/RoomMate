@@ -31,6 +31,25 @@ async function loadUser() {
         if (sessionMessage) {
             sessionMessage.textContent = data.email;
         }
+
+        const typeRes = await fetch(`${API_BASE}/api/getAccountType`, { credentials: "include" });
+        const typeData = await typeRes.json();
+        const accountType = typeData.account_type;
+
+        // Fetch the buttons safely (they might not exist on every page)
+        const floorBtn = document.querySelector("button[onclick*='view_floor.html']");
+        const sysBtn = document.querySelector("button[onclick*='view_info']");
+        const adminBtn = document.getElementById("adminDashboardBtn");
+
+        if (accountType === "student") {
+            if (floorBtn) floorBtn.style.display = "none";
+            if (sysBtn) sysBtn.style.display = "none";
+            if (adminBtn) adminBtn.style.display = "none";
+        } else if (accountType === "RA") {
+            // RAs can see the Admin Dashboard for now (to run matching)
+            // But let's hide system info from them
+            if (sysBtn) sysBtn.style.display = "none";
+        }
     } catch (err) {
         // Ignore AbortError (happens when you click a link before the fetch finishes)
         if (err.name === 'AbortError') {

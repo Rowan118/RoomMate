@@ -4,11 +4,13 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.HashMap;
 import java.util.Map;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.roommate.Databases.PreferencesDatabase;
+import com.roommate.Models.Student;
 
 /**
  * Abstraction for managing preference database information.
@@ -18,6 +20,7 @@ public class PreferencesService {
 
     /**
      * Create a PreferenceService instance from a PreferenceDatabase instance.
+     * 
      * @param preferences PreferenceDatabase instance.
      */
     public PreferencesService(PreferencesDatabase preferences) {
@@ -26,10 +29,13 @@ public class PreferencesService {
 
     /**
      * Helper method to write a user's preferences to the database.
-     * @param userId UserID
-     * @param body JSON body holding user preferences.
-     * @param SQLCommand SQL command to determine how data is written (such as adding or overwriting).
-     * @throws SQLException May throw an SQLException if an unexpected error occurs with the database.
+     * 
+     * @param userId     UserID
+     * @param body       JSON body holding user preferences.
+     * @param SQLCommand SQL command to determine how data is written (such as
+     *                   adding or overwriting).
+     * @throws SQLException May throw an SQLException if an unexpected error occurs
+     *                      with the database.
      */
     private void writePreferences(long userId, JsonObject body, String SQLCommand) throws SQLException {
         // 1. Build the SQL dynamically
@@ -47,8 +53,8 @@ public class PreferencesService {
 
         // 3. Execute the statement
         try (Connection conn = preferences.connect();
-             PreparedStatement ps = conn.prepareStatement(sql.toString())) {
-            
+                PreparedStatement ps = conn.prepareStatement(sql.toString())) {
+
             int index = 1;
             ps.setLong(index++, userId);
 
@@ -75,9 +81,11 @@ public class PreferencesService {
 
     /**
      * Save a NEW preferences entry.
+     * 
      * @param userId A user's ID.
-     * @param body The user's preferences in JSON format.
-     * @throws SQLException May throw an SQLException if an unexpected SQL error occurs.
+     * @param body   The user's preferences in JSON format.
+     * @throws SQLException May throw an SQLException if an unexpected SQL error
+     *                      occurs.
      */
     public void save(long userId, JsonObject body) throws SQLException {
         writePreferences(userId, body, "INSERT INTO");
@@ -85,9 +93,11 @@ public class PreferencesService {
 
     /**
      * OVERWRITE a preferences entry.
+     * 
      * @param userId A user's ID.
-     * @param body The user's preferences in JSON format.
-     * @throws SQLException May throw an SQLException if an unexpected SQL error occurs.
+     * @param body   The user's preferences in JSON format.
+     * @throws SQLException May throw an SQLException if an unexpected SQL error
+     *                      occurs.
      */
     public void overwrite(long userId, JsonObject body) throws SQLException {
         writePreferences(userId, body, "INSERT OR REPLACE INTO");
@@ -95,36 +105,42 @@ public class PreferencesService {
 
     /**
      * Retrieve a preferences entry.
+     * 
      * @param userId A user's ID to retrieve.
-     * @return JSON object of all their preferences. May return null if no prefernces exist.
-     * @throws SQLException May throw an SQLException if an unexpected SQL error occurs.
+     * @return JSON object of all their preferences. May return null if no
+     *         prefernces exist.
+     * @throws SQLException May throw an SQLException if an unexpected SQL error
+     *                      occurs.
      */
-    public JsonObject getPreferences(long userId) throws SQLException {
+    public Student getPreferences(long userId, String email) throws SQLException {
         String sql = "SELECT * FROM student_preferences WHERE user_id = ?";
         JsonObject schema = preferences.getSchema();
-        JsonObject result = new JsonObject();
+        Student student = new Student(userId, email);
+        Map<String, String> prefs = new HashMap<>();
 
         try (Connection conn = preferences.connect();
-             PreparedStatement ps = conn.prepareStatement(sql)) {
-            
+                PreparedStatement ps = conn.prepareStatement(sql)) {
+
             ps.setLong(1, userId);
-            
+
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     // Loop through the schema keys to fetch the exact columns we expect
                     for (String key : schema.keySet()) {
-                        String type = schema.getAsJsonObject(key).has("type") 
-                            ? schema.getAsJsonObject(key).get("type").getAsString() 
-                            : "text";
+                        String type = schema.getAsJsonObject(key).has("type")
+                                ? schema.getAsJsonObject(key).get("type").getAsString()
+                                : "text";
 
                         if ("boolean".equals(type)) {
                             // Convert SQLite 1/0 back to JSON true/false
-                            result.addProperty(key, rs.getInt(key) == 1);
+                            prefs.put(key, rs.getInt(key) == 1 ? "true" : "false");
                         } else {
-                            result.addProperty(key, rs.getString(key));
+                            String value = rs.getString(key);
+                            prefs.put(key, value == null ? "" : rs.getString(key));
                         }
                     }
-                    return result;
+                    student.setPreferences(prefs);
+                    return student;
                 }
             }
         }

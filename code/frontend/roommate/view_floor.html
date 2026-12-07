@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <!-- serves as the homepage for our site -->
+   <!-- Mostly just  the hub for completing all actions -->
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RoomMate_view_floor</title>
+    <link rel="stylesheet" href="view_floor.css?v=6">
+    <link rel="stylesheet" href="../site-header.css?v=2">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand-lockup">
+        <div class="brand-identity">
+          <img class="brand-logo" src="../roommate_dorm_logo.svg?v=2" alt="RoomMate, a student project">
+        </div>
+        <span class="brand-wsu">WSU</span>
+        <span class="brand-context">Residence Halls Portal</span>
+      </div>
+    </header>
+    <main class="page-shell">
+      <h1>Welcome to RoomMate!</h1>
+      <p>User: <span id="sessionMessage"></span></p>
+      <script src="../session/loadSession.js"></script>
+
+      <p id="error" style="color: red;"></p>
+
+      <script src="getFloor.js" defer></script>
+
+      <p> Floor info viewed here </p>
+      <br>
+
+      <button onclick="window.location.href='/homepage/homepage.html'"> Return to homepage </button>
+      <br><br>
+
+      <button type="button" id="logout">Log out</button>
+      <p id="logoutError" style="color: red;"></p>
+      <script src="../session/logout.js" defer></script>
+    </main>
+
+  </body>
+</html>
