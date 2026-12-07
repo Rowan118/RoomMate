@@ -26,44 +26,47 @@ public class MatchingService {
     public List<String> matchStudents(List<Student> students) {
         JsonObject schema = preferencesDb.getSchema();
         List<MatchPair> allPairs = new ArrayList<>();
+        Set<Long> matchedStudentIds = new HashSet<>();
+        List<String> finalMatches = new ArrayList<>();
 
-        // 1. Calculate scores for every possible pair
-        for (int i = 0; i < students.size(); i++) {
-            for (int j = i + 1; j < students.size(); j++) {
-                Student a = students.get(i);
-                Student b = students.get(j);
+        // 1. PRE-PROCESSING: Handle Single Rooms immediately
+        List<Student> studentsLookingForRoommates = new ArrayList<>();
+        for (Student s : students) {
+            if ("Single".equals(s.getPreference("room_type"))) {
+                matchedStudentIds.add(s.getId());
+                finalMatches.add(s.getEmail() + " <--> [SINGLE ROOM ASSIGNED]");
+            } else {
+                studentsLookingForRoommates.add(s);
+            }
+        }
 
-                // Check if they are eligible (Hard Constraints)
-                if (!passesHardConstraints(a, b, schema)) {
-                    continue; // Score is 0, they cannot match. Skip.
-                }
+        // 2. Calculate scores for every possible pair (using
+        // studentsLookingForRoommates)
+        for (int i = 0; i < studentsLookingForRoommates.size(); i++) {
+            for (int j = i + 1; j < studentsLookingForRoommates.size(); j++) {
+                Student a = studentsLookingForRoommates.get(i);
+                Student b = studentsLookingForRoommates.get(j);
 
-                // Calculate Soft Constraints
+                if (!passesHardConstraints(a, b, schema))
+                    continue;
+
                 int score = calculateScore(a, b, schema);
                 allPairs.add(new MatchPair(a, b, score));
             }
         }
 
-        // 2. Sort pairs by highest score first
+        // 3. Sort and pair up
         allPairs.sort((p1, p2) -> Integer.compare(p2.score, p1.score));
 
-        // 3. Greedily pair them up
-        Set<Long> matchedStudentIds = new HashSet<>();
-        List<String> finalMatches = new ArrayList<>();
-
         for (MatchPair pair : allPairs) {
-            // If neither student has been matched yet...
             if (!matchedStudentIds.contains(pair.a.getId()) && !matchedStudentIds.contains(pair.b.getId())) {
                 matchedStudentIds.add(pair.a.getId());
                 matchedStudentIds.add(pair.b.getId());
-
-                // For now, just formatting a string output. Later, you can return a Match
-                // model.
                 finalMatches.add(pair.a.getEmail() + " <--> " + pair.b.getEmail() + " (Score: " + pair.score + ")");
             }
         }
 
-        // 4. Handle anyone left over (odd number of students)
+        // 4. Handle leftover students
         for (Student s : students) {
             if (!matchedStudentIds.contains(s.getId())) {
                 finalMatches.add(s.getEmail() + " <--> [WAITLIST]");
@@ -88,8 +91,15 @@ public class MatchingService {
             if ("hard".equals(type)) {
                 String valA = a.getPreference(key);
                 String valB = b.getPreference(key);
+
+                // If either is blank, they haven't finished their profile.
+                // Reject the match.
+                if (valA.isEmpty() || valB.isEmpty()) {
+                    return false;
+                }
+
                 if (!valA.equals(valB)) {
-                    return false; // They differ on a hard constraint (e.g., Dorm or Gender)
+                    return false;
                 }
             }
         }
@@ -113,6 +123,11 @@ public class MatchingService {
             if ("soft".equals(type)) {
                 String valA = a.getPreference(key);
                 String valB = b.getPreference(key);
+
+                // NEW: If either student left it blank, don't award points!
+                if (valA.isEmpty() || valB.isEmpty()) {
+                    continue;
+                }
 
                 // If they match on a soft constraint, add the weight from the JSON
                 if (valA.equals(valB)) {

@@ -14,6 +14,7 @@ import com.roommate.Databases.PreferencesDatabase;
 import com.roommate.Handlers.ApiRouter;
 import com.roommate.Handlers.StaticFileHandler;
 import com.sun.net.httpserver.HttpServer;
+import com.roommate.Services.MatchingService;
 import com.roommate.Services.PasswordService;
 import com.roommate.Services.PreferencesService;
 import com.roommate.Services.SessionStore;
@@ -24,40 +25,46 @@ public class Main {
     public static void main(String[] args) throws Exception {
         int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
         String loginDbPath = System.getenv().getOrDefault("LOGIN_DB", "logins.db");
-        String preferenceDbPath = System.getenv().getOrDefault("PREF_DB", "preferences.db");
-        String configurationPath = System.getenv().getOrDefault("CONF_DIR", "configuration");
+        String preferenceDbPath = System.getenv().getOrDefault("PREF_DB",
+                "preferences.db");
+        String configurationPath = System.getenv().getOrDefault("CONF_DIR",
+                "configuration");
         String staticDir = System.getenv().getOrDefault("STATIC_DIR", "../frontend");
 
         JsonObject preferencesSettings;
         try {
             // Construct the path to the JSON file
-            String preferencesFilePath = Paths.get(configurationPath, "preferences.json").toString();
-            
+            String preferencesFilePath = Paths.get(configurationPath,
+                    "preferences.json").toString();
+
             // Read the file into a String
-            String jsonContent = Files.readString(Paths.get(preferencesFilePath), StandardCharsets.UTF_8);
-            
+            String jsonContent = Files.readString(Paths.get(preferencesFilePath),
+                    StandardCharsets.UTF_8);
+
             // Parse the String into a JsonObject using Gson
             preferencesSettings = JsonParser.parseString(jsonContent).getAsJsonObject();
-            
-            System.out.println("Successfully loaded preferences schema from: " + preferencesFilePath);
+
+            System.out.println("Successfully loaded preferences schema from: " +
+                    preferencesFilePath);
         } catch (Exception e) {
-            System.err.println("Failed to retrieve or parse preferences settings file: " + e.getMessage());
+            System.err.println("Failed to retrieve or parse preferences settings file: "
+                    + e.getMessage());
             System.err.println("Exiting backend...");
             System.exit(1);
             return;
         }
 
-
         // Debug path prints
         System.out.println("cwd: " + System.getenv().get("PWD") +
-            "\nconfig path: " + configurationPath + 
-            "\nlogin database path: " + loginDbPath + 
-            "\npreferences database path: " + preferenceDbPath);
+                "\nconfig path: " + configurationPath +
+                "\nlogin database path: " + loginDbPath +
+                "\npreferences database path: " + preferenceDbPath);
 
         // Initialize databases
         Database loginDb = new LoginDatabase(loginDbPath);
         loginDb.init();
-        PreferencesDatabase preferenceDb = new PreferencesDatabase(preferenceDbPath, preferencesSettings);
+        PreferencesDatabase preferenceDb = new PreferencesDatabase(preferenceDbPath,
+                preferencesSettings);
         preferenceDb.init();
 
         // Initialize services
@@ -65,8 +72,9 @@ public class Main {
         PreferencesService preferences = new PreferencesService(preferenceDb);
         UserDao users = new UserDao(loginDb, passwords);
         SessionStore sessions = new SessionStore();
+        MatchingService matchingService = new MatchingService(preferenceDb);
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
-        server.createContext("/api", new ApiRouter(users, sessions, preferences));
+        server.createContext("/api", new ApiRouter(users, sessions, preferences, matchingService));
         server.createContext("/", new StaticFileHandler(staticDir));
 
         // Single-threaded: SQLite only allows one writer at a time
@@ -76,5 +84,8 @@ public class Main {
         System.out.println("RoomMate backend listening on http://localhost:" + port);
         System.out.println("Login SQLite file: " + loginDbPath);
         System.out.println("Preferences SQLite file: " + preferenceDbPath);
+
+        System.out.println("Testing matching...");
+        MatchingTest.main(configurationPath);
     }
 }

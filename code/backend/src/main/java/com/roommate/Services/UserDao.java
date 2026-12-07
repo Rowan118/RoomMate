@@ -4,8 +4,11 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 
 import com.roommate.Databases.Database;
+import com.roommate.Models.Student;
 
 /**
  * Create an abstraction between the user credentials database to separate
@@ -144,5 +147,18 @@ public class UserDao {
      */
     private String normalizeEmail(String email) {
         return email.trim().toLowerCase();
+    }
+
+    public List<Student> getAllStudents() throws SQLException {
+        List<Student> students = new ArrayList<>();
+        String sql = "SELECT id, email FROM users WHERE account_type = 'student'";
+        try (Connection conn = db.connect();
+                PreparedStatement ps = conn.prepareStatement(sql);
+                ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                students.add(new Student(rs.getLong("id"), rs.getString("email")));
+            }
+        }
+        return students;
     }
 }
