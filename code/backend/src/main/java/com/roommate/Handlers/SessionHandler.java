@@ -56,7 +56,7 @@ final class SessionHandler implements ApiEndpoint {
             return;
         }
 
-        String confDir = System.getenv().getOrDefault("CONF_DIR", "configuration");
+        String confDir = System.getenv().getOrDefault("CONF_DIR", "../../conf");
         Path pageAccessPath = Paths.get(confDir, "pageAccess.json");
         JsonObject pageAccess = JsonParser.parseString(
             Files.readString(pageAccessPath, StandardCharsets.UTF_8)
