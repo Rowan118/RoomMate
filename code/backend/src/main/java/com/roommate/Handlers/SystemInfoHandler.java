@@ -46,4 +46,61 @@ public class SystemInfoHandler implements ApiEndpoint{
         response.addProperty("serverTime", Instant.now().toString());
         ApiRouter.sendJson(exchange, 200, response);
     }
+
+    /** Java, operating system, and uptime details. */
+    private static JsonObject systemInfo() {
+        RuntimeMXBean runtime = ManagementFactory.getRuntimeMXBean();
+        JsonObject info = new JsonObject();
+        info.addProperty("javaVersion", System.getProperty("java.version"));
+        info.addProperty("javaVendor", System.getProperty("java.vendor"));
+        info.addProperty("osName", System.getProperty("os.name"));
+        info.addProperty("osVersion", System.getProperty("os.version"));
+        info.addProperty("osArch", System.getProperty("os.arch"));
+        info.addProperty("processors", Runtime.getRuntime().availableProcessors());
+        info.addProperty("startedAt", Instant.ofEpochMilli(runtime.getStartTime()).toString());
+        info.addProperty("uptimeSeconds", runtime.getUptime() / 1000);
+        return info;
+    }
+
+    /** Heap memory usage in megabytes. */
+    private static JsonObject memoryInfo() {
+        Runtime runtime = Runtime.getRuntime();
+        long allocated = runtime.totalMemory();
+        long used = allocated - runtime.freeMemory();
+        JsonObject info = new JsonObject();
+        info.addProperty("usedMb", used / MB);
+        info.addProperty("allocatedMb", allocated / MB);
+        info.addProperty("maxMb", runtime.maxMemory() / MB);
+        return info;
+    }
+
+    /** File name, existence, and size of each SQLite database (same env vars as Main). */
+    private static JsonObject databaseInfo() {
+        JsonObject info = new JsonObject();
+        info.add("login", fileInfo(System.getenv().getOrDefault("LOGIN_DB", "logins.db")));
+        info.add("preferences", fileInfo(System.getenv().getOrDefault("PREF_DB", "preferences.db")));
+        return info;
+    }
+
+    /** Only the file name is reported, so the server's folder layout isn't exposed. */
+    private static JsonObject fileInfo(String path) {
+        File file = new File(path);
+        JsonObject info = new JsonObject();
+        info.addProperty("file", file.getName());
+        info.addProperty("exists", file.exists());
+        if (file.exists()) {
+            info.addProperty("sizeKb", file.length() / 1024);
+        }
+        return info;
+    }
+
+    @Override
+    public String getMethod() {
+        return "GET";
+    }
+
+    @Override
+    public String getPath() {
+        return "/api/systemInfo";
+    }
 }
