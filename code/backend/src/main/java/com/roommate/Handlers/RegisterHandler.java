@@ -66,29 +66,6 @@ final class RegisterHandler implements ApiEndpoint {
         ApiRouter.sendJson(exchange, 201, ApiRouter.success("Account created"));
     }
 
-    /**
-     * Check if the incoming password is valid.
-     * @param password Raw password String.
-     * @return True if it's a valid password.
-     */
-    private String validatePassword(String password) {
-        if (password == null || password.length() < 10) {
-            return "Password must be at least 10 characters long";
-        }
-        if (password.equals("Securepassword3")) {
-            return "Using the example as your password is not allowed";
-        }
-        if (!password.matches(".*[a-z].*")) {
-            return "Password must contain at least one lowercase letter";
-        }
-        if (!password.matches(".*[A-Z].*")) {
-            return "Password must contain at least one capital letter";
-        }
-        if (!password.matches(".*[0-9].*")) {
-            return "Password must contain at least one number";
-        }
-        return null;
-    }
 
     @Override
     public String getMethod() {

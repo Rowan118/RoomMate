@@ -41,4 +41,29 @@ public class PasswordService {
         boolean result = argon2.verify(storedHash, rawPassword.toCharArray());
         return result;
     }
+
+        /**
+     * Check a new password against the account rules.
+     * Used by every endpoint that creates an account.
+     * @param password The raw password to check (may be null).
+     * @return A message describing the first problem found, or null if the password is acceptable.
+     */
+    public static String validatePassword(String password) {
+        if (password == null || password.length() < 10) {
+            return "Password must be at least 10 characters long";
+        }
+        if (password.equals("Securepassword3")) {
+            return "Using the example as your password is not allowed";
+        }
+        if (!password.matches(".*[a-z].*")) {
+            return "Password must contain at least one lowercase letter";
+        }
+        if (!password.matches(".*[A-Z].*")) {
+            return "Password must contain at least one capital letter";
+        }
+        if (!password.matches(".*[0-9].*")) {
+            return "Password must contain at least one number";
+        }
+        return null;
+    }
 }
