@@ -25,10 +25,8 @@ public class Main {
     public static void main(String[] args) throws Exception {
         int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"));
         String loginDbPath = System.getenv().getOrDefault("LOGIN_DB", "logins.db");
-        String preferenceDbPath = System.getenv().getOrDefault("PREF_DB",
-                "preferences.db");
-        String configurationPath = System.getenv().getOrDefault("CONF_DIR",
-                "configuration");
+        String preferenceDbPath = System.getenv().getOrDefault("PREF_DB", "preferences.db");
+        String configurationPath = System.getenv().getOrDefault("CONF_DIR", "../../conf");
         String staticDir = System.getenv().getOrDefault("STATIC_DIR", "../frontend");
 
         JsonObject preferencesSettings;
