@@ -3,5 +3,6 @@
     "/preferences/add_preferences.html": ["student"],
     "/preferences/modify_preferences.html": ["student"],
     "/roommate/view_assignment.html": ["student"],
-    "/roommate/view_floor.html": ["RA"]
+    "/roommate/view_floor.html": ["RA"],
+    "/admin/admin_dashboard.html": ["admin"]
 }

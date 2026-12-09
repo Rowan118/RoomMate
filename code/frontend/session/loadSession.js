@@ -13,7 +13,6 @@ async function loadUser() {
         });
 
         if (!response.ok) {
-            // Only redirect if we know for sure the user is not logged in
             if (response.status === 401) {
                 window.location.href = "../login/login.html";
             } else if (response.status === 403) {
@@ -34,24 +33,56 @@ async function loadUser() {
 
         const typeRes = await fetch(`${API_BASE}/api/getAccountType`, { credentials: "include" });
         const typeData = await typeRes.json();
-        const accountType = typeData.account_type;
+        const accountType = (typeData.account_type || "").toLowerCase();  // <-- case-insensitive
 
-        // Fetch the buttons safely (they might not exist on every page)
-        const floorBtn = document.querySelector("button[onclick*='view_floor.html']");
-        const sysBtn = document.querySelector("button[onclick*='view_info']");
-        const adminBtn = document.getElementById("adminDashboardBtn");
+        // ==========================================================
+        // VISIBILITY MAP
+        // List the button IDs each role is allowed to see.
+        // Any button NOT in the list is hidden.
+        // ==========================================================
+        const visibilityByRole = {
+            // Students: preferences + view their assignment
+            "student": [
+                "addPreferencesBtn",
+                "modifyPreferencesBtn",
+                "viewRoomAssignmentBtn"
+            ],
+            // RAs: view floor info + view their own assignment
+            "ra": [
+                "viewRoomAssignmentBtn",
+                "viewFloorBtn"
+            ],
+            // Admins: dashboard only
+            "admin": [
+                "adminDashboardBtn"
+            ]
+        };
 
-        if (accountType === "student") {
-            if (floorBtn) floorBtn.style.display = "none";
-            if (sysBtn) sysBtn.style.display = "none";
-            if (adminBtn) adminBtn.style.display = "none";
-        } else if (accountType === "RA") {
-            // RAs can see the Admin Dashboard for now (to run matching)
-            // But let's hide system info from them
-            if (sysBtn) sysBtn.style.display = "none";
+        const allowedButtons = visibilityByRole[accountType] || [];
+
+        // Every button on the homepage that has role-based visibility
+        const allRestrictedButtons = [
+            "addPreferencesBtn",
+            "modifyPreferencesBtn",
+            "viewRoomAssignmentBtn",
+            "viewFloorBtn",
+            "adminDashboardBtn"
+        ];
+
+        for (const id of allRestrictedButtons) {
+            const btn = document.getElementById(id);
+            if (btn) {
+                btn.style.display = allowedButtons.includes(id) ? "" : "none";
+            }
         }
+
+        // Also hide the (currently-nonexistent) "view system info" button if it exists
+        const sysBtn = document.querySelector("button[onclick*='view_info']");
+        if (sysBtn && accountType !== "admin") {
+            sysBtn.style.display = "none";
+        }
+
     } catch (err) {
-        // Ignore AbortError (happens when you click a link before the fetch finishes)
         if (err.name === 'AbortError') {
             return;
         }

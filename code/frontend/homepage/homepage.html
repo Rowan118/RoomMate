@@ -25,27 +25,20 @@
       <script src="../session/loadSession.js"></script>
       <p>What would you like to do?</p>
 
-      <!-- Restricted to students only -->
       <!-- When hosting online, remove these comments for security-->
-      <button onclick="window.location.href='/preferences/add_preferences.html'">Add preferences</button>
+      <button id="addPreferencesBtn" onclick="window.location.href='/preferences/add_preferences.html'">Add preferences</button>
       <br><br>
 
-      <button onclick="window.location.href='/preferences/modify_preferences.html'">View preferences</button>
+      <button id="modifyPreferencesBtn" onclick="window.location.href='/preferences/modify_preferences.html'">View preferences</button>
       <br><br>
 
-      <button onclick="window.location.href='/roommate/view_assignment.html'">View room assignment</button>
+      <button id="viewRoomAssignmentBtn" onclick="window.location.href='/roommate/view_assignment.html'">View room assignment</button>
       <br><br>
 
-      <!-- Restricted to RA only -->
-      <button onclick="window.location.href='/roommate/view_floor.html'">View floor info</button>
+      <button id="viewFloorBtn" onclick="window.location.href='/roommate/view_floor.html'">View floor info</button>
       <br><br>
 
-      <!-- Restricted to RA and Admin -->
       <button id="adminDashboardBtn" onclick="window.location.href='../admin/admin_dashboard.html'">Admin Dashboard</button>
-      <br><br>
-
-      <!-- Restricted to admin only -->
-      <button onclick="window.location.href='/system/view_info.html'">View system info</button>
       <br><br>
 
       <button type="button" id="logout">Log out</button>
