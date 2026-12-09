@@ -48,4 +48,54 @@ class MatchingServiceTest {
           "wake_time":  { "type": "select", "matching": { "type": "soft", "weight": 20 } }
         }
         """;
+    private MatchingService service;
+
+    @BeforeEach
+    void setUp() {
+        service = serviceFor(JsonParser.parseString(TEST_SCHEMA).getAsJsonObject());
+    }
+
+    private static MatchingService serviceFor(JsonObject schema) {
+        return new MatchingService(new PreferencesDatabase("unused-by-tests.db", schema));
+    }
+
+    private static Map<String, String> basePrefs() {
+        Map<String, String> prefs = new HashMap<>();
+        prefs.put("first_name", "Test");
+        prefs.put("dorm", "Orton");
+        prefs.put("room_type", "Double");
+        prefs.put("gender", "Woman");
+        prefs.put("sleep_time", "Between 11PM-1AM");
+        prefs.put("wake_time", "Between 7AM-9AM");
+        return prefs;
+    }
+
+    private static Student student(long id, Map<String, String> prefs) {
+        Student s = new Student(id, "student" + id + "@wsu.edu");
+        s.setPreferences(new HashMap<>(prefs));
+        return s;
+    }
+
+    private static Map<String, String> prefsWith(String... keysAndValues) {
+        Map<String, String> prefs = basePrefs();
+        for (int i = 0; i < keysAndValues.length; i += 2) {
+            if (keysAndValues[i + 1] == null) {
+                prefs.remove(keysAndValues[i]);
+            } else {
+                prefs.put(keysAndValues[i], keysAndValues[i + 1]);
+            }
+        }
+        return prefs;
+    }
+
+    private static Match resultFor(List<Match> results, long studentId) {
+        List<Match> rows = results.stream().filter(m -> m.getStudentId() == studentId).toList();
+        assertEquals(1, rows.size(), "student " + studentId + " should appear exactly once in the results");
+        return rows.get(0);
+    }
+
+    @Test
+    void emptyListGivesNoResults() {
+        assertTrue(service.matchStudents(new ArrayList<>()).isEmpty());
+    }
 }
