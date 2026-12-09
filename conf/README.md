@@ -20,7 +20,7 @@ A constraint is a preference that is specifically allowed for whichever dorm the
 ```
 
 ## preferences.json
-Determines what questions students will be asked and how data is stored within the database.
+Determines what questions students will be asked and how data is stored within the database as well as their effect on evaluation.
 
 **YOU MUST MANUALLY MIGRATE OR DELETE YOUR PREFERENCES DATABASE AFTER CHANGING OPTIONS**
 
@@ -32,13 +32,49 @@ You must provide a label with the "label" option that will be the text that is p
 - boolean - A true/false question.
 If "select" is the chosen type, then an "options" option of an array is required to present all possible options student can select.
 If the question is required to proceed, then set the "required" option to true, otherwise set to false.
+If the preference should not affect evaluation, exclude the "matching" label.
+If the preference should help match students but not be a hard requirement, then use
+```json
+"matching": {
+    "type": "soft",
+    "weight": 15,
+}
+where the higher the weight, the more influential it is on determining roommate likeliness.
+If the preference should be a hard requirement with no exceptions, use the label of type "hard" and do not provide a weight.
 
+### Creating a preference that will not be evaluated
 ```json
 "first_name": {
         "label": "First name",
         "type": "text",
         "required": true
     },
+```
+
+### Creating a soft preference
+```json
+"age": {
+    "label": "What age range are you in?",
+    "type": "select",
+    "options": ["<=18", "19-20", "21+"],
+    "required": true,
+    "matching": {
+        "type": "soft",
+        "weight": 10
+    }
+},
+```
+
+### Creating a hard preference
+```json
+"room_type": {
+    "label": "Would you prefer a roommate or single room?",
+    "type": "select",
+    "options": ["Single", "Double"],
+    "required": true,
+    "matching": {
+        "type": "hard"
+    }
 ```
 
 ## rules.json
