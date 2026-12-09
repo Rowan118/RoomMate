@@ -12,10 +12,16 @@ import com.sun.net.httpserver.HttpExchange;
 public class ConfigHandler implements ApiEndpoint {
     private final String filename;
     private final String httpPath;
+    private final Path confDir;
 
     public ConfigHandler(String filename, String httpPath) {
+         this(filename, httpPath, Paths.get(System.getenv().getOrDefault("CONF_DIR", "../../conf")));
+    }
+
+    ConfigHandler(String filename, String httpPath, Path confDir) {
         this.filename = filename;
         this.httpPath = httpPath;
+        this.confDir = confDir;
     }
 
     @Override
@@ -30,8 +36,7 @@ public class ConfigHandler implements ApiEndpoint {
 
     @Override
     public void handle(HttpExchange exchange) throws Exception {
-        String confDir = System.getenv().getOrDefault("CONF_DIR", "configuration");
-        Path configFilePath = Paths.get(confDir, filename);
+        Path configFilePath = confDir.resolve(filename);
         
         exchange.getResponseHeaders().set("Content-Type", "application/json; charset=utf-8");
         exchange.getResponseHeaders().set("Cache-Control", "no-store");
