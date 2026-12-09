@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin Dashboard</title>
-    <link rel="stylesheet" href="admin_dashboard.css?v=1">
+    <link rel="stylesheet" href="admin_dashboard.css?v=2">
     <link rel="stylesheet" href="../site-header.css?v=2">
   </head>
   <body>
@@ -18,21 +18,22 @@
       </div>
     </header>
 
-    <section>
-      <h2>Server system info</h2>
-      <div id="systemInfo">Loading…</div>
-    </section>
-
-    <section>
-      <h2>Add an admin</h2>
-      <form id="createAdminForm">
-        <input type="email" id="newAdminEmail" placeholder="name@wsu.edu" required>
-        <input type="password" id="newAdminPassword" placeholder="Temporary password" required>
-        <button type="submit">Create admin</button>
-      </form>
-      <p id="createAdminMessage"></p>
-    </section>
     <main class="page-shell">
+      <section>
+        <h2>Server system info</h2>
+        <div id="systemInfo">Loading…</div>
+      </section>
+
+      <section>
+        <h2>Add an admin</h2>
+        <form id="createAdminForm">
+          <input type="email" id="newAdminEmail" placeholder="name@wsu.edu" required>
+          <input type="password" id="newAdminPassword" placeholder="Temporary password" required>
+          <button type="submit">Create admin</button>
+        </form>
+        <p id="createAdminMessage"></p>
+      </section>
+
       <h1>Admin Dashboard</h1>
       <p>Use this panel to automatically assign roommates based on the submitted preferences.</p>
       
