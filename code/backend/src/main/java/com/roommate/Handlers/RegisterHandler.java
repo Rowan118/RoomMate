@@ -3,6 +3,7 @@ package com.roommate.Handlers;
 import java.sql.SQLException;
 
 import com.google.gson.JsonObject;
+import com.roommate.Services.PasswordService;
 import com.roommate.Services.UserDao;
 import com.sun.net.httpserver.HttpExchange;
 
@@ -12,6 +13,7 @@ import com.sun.net.httpserver.HttpExchange;
 final class RegisterHandler implements ApiEndpoint {
 
     private final UserDao users;
+    private static final java.util.Set<String> SELF_REGISTER_TYPES = java.util.Set.of("student", "ra");
 
     /**
      * A RegisterHandler instance
@@ -39,12 +41,17 @@ final class RegisterHandler implements ApiEndpoint {
             return;
         }
 
+        if (!SELF_REGISTER_TYPES.contains(accountType.trim().toLowerCase())) {
+            ApiRouter.sendJson(exchange, 400, ApiRouter.error("Invalid account type"));
+            return;
+        }
+
         if (email == null || !email.toLowerCase().endsWith("@wsu.edu")) {
             ApiRouter.sendJson(exchange, 400, ApiRouter.error("Not a valid WSU email"));
             return;
         }
 
-        String passwordProblem = validatePassword(password);
+        String passwordProblem = PasswordService.validatePassword(password);
         if (passwordProblem != null) {
             ApiRouter.sendJson(exchange, 400, ApiRouter.error(passwordProblem));
             return;
@@ -66,29 +73,6 @@ final class RegisterHandler implements ApiEndpoint {
         ApiRouter.sendJson(exchange, 201, ApiRouter.success("Account created"));
     }
 
-    /**
-     * Check if the incoming password is valid.
-     * @param password Raw password String.
-     * @return True if it's a valid password.
-     */
-    private String validatePassword(String password) {
-        if (password == null || password.length() < 10) {
-            return "Password must be at least 10 characters long";
-        }
-        if (password.equals("Securepassword3")) {
-            return "Using the example as your password is not allowed";
-        }
-        if (!password.matches(".*[a-z].*")) {
-            return "Password must contain at least one lowercase letter";
-        }
-        if (!password.matches(".*[A-Z].*")) {
-            return "Password must contain at least one capital letter";
-        }
-        if (!password.matches(".*[0-9].*")) {
-            return "Password must contain at least one number";
-        }
-        return null;
-    }
 
     @Override
     public String getMethod() {

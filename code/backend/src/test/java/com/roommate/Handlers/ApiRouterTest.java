@@ -122,7 +122,9 @@ class ApiRouterTest extends AuthenticatedTestBase {
         "POST,/api/modifyPreferences",
         "GET,/api/getPreferences",
         "GET,/api/config",
-        "GET,/api/dorms"
+        "GET,/api/dorms",
+        "POST,/api/createAdmin",
+        "GET,/api/systemInfo"
     })
     void everyExpectedRouteIsRegistered(String method, String path) throws Exception {
         TestExchange ex = new TestExchange(method, path, "");

@@ -69,6 +69,17 @@ public class Main {
         PasswordService passwords = new PasswordService();
         PreferencesService preferences = new PreferencesService(preferenceDb);
         UserDao users = new UserDao(loginDb, passwords);
+        String adminEmail = System.getenv("ADMIN_EMAIL");
+        String adminPassword = System.getenv("ADMIN_PASSWORD");
+        if (adminEmail != null && adminPassword != null) {
+                String problem = PasswordService.validatePassword(adminPassword);
+                if (problem != null) {
+                        System.err.println("ADMIN_PASSWORD rejected (" + problem + "); admin not seeded.");
+                } else if (!users.adminExists()) {
+                        users.createUser(adminEmail, adminPassword, "Admin");
+                        System.out.println("Seeded admin account: " + adminEmail);
+                }
+        }
         SessionStore sessions = new SessionStore();
         MatchingService matchingService = new MatchingService(preferenceDb);
         HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);

@@ -49,6 +49,9 @@ public class ApiRouter implements HttpHandler {
                 new SessionHandler(sessions),
                 new LogoutHandler(sessions),
                 new RaEmailHandler(),
+                new CreateAdminHandler(users, sessions),
+                new SystemInfoHandler(users, sessions),
+                new CreateAdminHandler(users, sessions),
                 new AddPreferencesHandler(users, sessions, preferencesService),
                 new ModifyPreferencesHandler(users, sessions, preferencesService),
                 new GetPreferencesHandler(users, sessions, preferencesService),
@@ -289,9 +292,9 @@ public class ApiRouter implements HttpHandler {
 
         String accountType = users.getAccountTypeByEmail(email);
 
-        // Check if they are an admin or RA (case-insensitive)
-        if (accountType == null || (!accountType.equalsIgnoreCase("admin") && !accountType.equalsIgnoreCase("RA"))) {
-            sendJson(exchange, 403, error("Forbidden: Admin or RA access required"));
+        // Check if they are an admin RA's and students are turned away with 403 (case-insensitive)
+        if (accountType == null || !accountType.equalsIgnoreCase("admin")) {
+            sendJson(exchange, 403, error("Forbidden: Admin access required"));
             return null;
         }
 
