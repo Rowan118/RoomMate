@@ -25,7 +25,7 @@ public class GetMatchHandler implements ApiEndpoint {
 
         if (match == null) {
             ApiRouter.sendJson(exchange, 404, ApiRouter
-                    .error("No match has been assigned to you yet. Please wait for the RA to run the algorithm."));
+                    .error("You are currently not assigned to anyone right now. Please wait for your assigned roommate to be found."));
             return;
         }
 
