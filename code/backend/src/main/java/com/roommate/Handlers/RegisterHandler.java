@@ -3,6 +3,7 @@ package com.roommate.Handlers;
 import java.sql.SQLException;
 
 import com.google.gson.JsonObject;
+import com.roommate.Services.PasswordService;
 import com.roommate.Services.UserDao;
 import com.sun.net.httpserver.HttpExchange;
 
@@ -12,6 +13,7 @@ import com.sun.net.httpserver.HttpExchange;
 final class RegisterHandler implements ApiEndpoint {
 
     private final UserDao users;
+    private static final java.util.Set<String> SELF_REGISTER_TYPES = java.util.Set.of("student", "ra");
 
     /**
      * A RegisterHandler instance
@@ -39,12 +41,17 @@ final class RegisterHandler implements ApiEndpoint {
             return;
         }
 
+        if (!SELF_REGISTER_TYPES.contains(accountType.trim().toLowerCase())) {
+            ApiRouter.sendJson(exchange, 400, ApiRouter.error("Invalid account type"));
+            return;
+        }
+
         if (email == null || !email.toLowerCase().endsWith("@wsu.edu")) {
             ApiRouter.sendJson(exchange, 400, ApiRouter.error("Not a valid WSU email"));
             return;
         }
 
-        String passwordProblem = validatePassword(password);
+        String passwordProblem = PasswordService.validatePassword(password);
         if (passwordProblem != null) {
             ApiRouter.sendJson(exchange, 400, ApiRouter.error(passwordProblem));
             return;

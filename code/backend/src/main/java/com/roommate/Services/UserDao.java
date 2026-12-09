@@ -57,6 +57,17 @@ public class UserDao {
     }
 
     /**
+     * True if at least one admin account exists in the database.
+     */
+    public boolean adminExists() throws SQLException {
+        String sql = "SELECT 1 FROM users WHERE LOWER(account_type) = 'admin' LIMIT 1";
+        try (Connection conn = db.connect();
+             PreparedStatement ps = conn.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery()) {
+            return rs.next();
+        }
+    }
+    /**
      * Get the account type of a user based on their e-mail address.
      * 
      * @return Account type String. May return null if the e-mail address doesn't

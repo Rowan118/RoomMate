@@ -289,7 +289,7 @@ public class ApiRouter implements HttpHandler {
 
         String accountType = users.getAccountTypeByEmail(email);
 
-        // Check if they are an admin or RA (case-insensitive)
+        // Check if they are an admin RA's and students are turned away with 403. (case-insensitive)
         if (accountType == null || !accountType.equalsIgnoreCase("admin")) {
             sendJson(exchange, 403, error("Forbidden: Admin access required"));
             return null;
