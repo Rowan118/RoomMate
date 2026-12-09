@@ -18,6 +18,20 @@
       </div>
     </header>
 
+    <section>
+      <h2>Server system info</h2>
+      <div id="systemInfo">Loading…</div>
+    </section>
+
+    <section>
+      <h2>Add an admin</h2>
+      <form id="createAdminForm">
+        <input type="email" id="newAdminEmail" placeholder="name@wsu.edu" required>
+        <input type="password" id="newAdminPassword" placeholder="Temporary password" required>
+        <button type="submit">Create admin</button>
+      </form>
+      <p id="createAdminMessage"></p>
+    </section>
     <main class="page-shell">
       <h1>Admin Dashboard</h1>
       <p>Use this panel to automatically assign roommates based on the submitted preferences.</p>
@@ -65,5 +79,7 @@
           }
       });
     </script>
+    <script src="systemInfo.js" defer></script>
+    <script src="createAdmin.js" defer></script>
   </body>
 </html>
